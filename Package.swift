@@ -38,6 +38,9 @@ let package = Package(
                     "src/parser.c",
                     "src/scanner.c",
                 ],
+                resources: [
+                    .copy("queries")
+                ],
                 publicHeadersPath: "bindings/swift",
                 cSettings: [.headerSearchPath("src")]),
          .testTarget(
