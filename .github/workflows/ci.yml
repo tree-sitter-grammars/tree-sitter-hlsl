@@ -28,3 +28,31 @@ jobs:
 
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
+
+  query:
+    name: Validate queries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Set up inherited queries
+        uses: actions/checkout@v7
+        with:
+          repository: nvim-treesitter/nvim-treesitter
+          path: nvim-treesitter
+          sparse-checkout: |-
+            runtime/queries/cpp
+            runtime/queries/c
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+
+      - name: Build parser
+        run: tree-sitter build
+
+      - name: Set up ts_query_ls
+        run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+
+      - name: Check queries
+        run: ./ts_query_ls check -f queries/
